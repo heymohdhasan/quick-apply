@@ -1,0 +1,124 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+}
+
+model User {
+  id                String     @id
+  name              String
+  email             String
+  emailVerified     Boolean    @default(false)
+  image             String?
+  role              Role       @default(ADMIN)
+  businessId        String?
+  business          Business?  @relation("BusinessAdmins", fields: [businessId], references: [id], onDelete: SetNull)
+  createdBusinesses Business[] @relation("BusinessCreator")
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @default(now()) @updatedAt
+  sessions          Session[]
+  accounts          Account[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Business {
+  id          String      @id @default(cuid())
+  createdById String?
+  createdBy   User?       @relation("BusinessCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  admins      User[]      @relation("BusinessAdmins")
+  slug        String      @unique
+  name        String
+  tagline     String?
+  description String?
+  category    String?
+  logoUrl     String?
+  coverUrl    String?
+  phone       String?
+  whatsapp    String?
+  email       String?
+  website     String?
+  address     String?
+  mapsUrl     String?
+  socials     Json?
+  hours       Json?
+  themeColor  String?
+  published   Boolean     @default(false)
+  views       Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  menuImages  MenuImage[]
+
+  @@map("business")
+}
+
+model MenuImage {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  url        String
+  fileKey    String
+  caption    String?
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  @@map("menu_image")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+
+  @@map("verification")
+}

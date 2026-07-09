@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: quickfolio-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: randompassword
+      POSTGRES_DB: fileupload
+    ports:
+      - "5432:5432"
+    volumes:
+      - quickfolio-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  quickfolio-postgres-data:

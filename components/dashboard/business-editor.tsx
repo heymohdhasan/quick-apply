@@ -355,7 +355,6 @@ export function BusinessEditor({
               logoUrl={logoUrl}
               businessName={form.name}
               themeColor={form.themeColor}
-              phone={form.phone}
             />
             {!form.published && (
               <p className="text-xs text-muted-foreground">

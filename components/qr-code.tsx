@@ -51,13 +51,6 @@ function hexToRgb(hex: string): [number, number, number] {
   ];
 }
 
-/** Blends a hex color toward a target rgb by ratio t (0..1) and returns rgb(). */
-function mix(hex: string, target: [number, number, number], t: number): string {
-  const [r, g, b] = hexToRgb(hex);
-  const m = (a: number, c: number) => Math.round(a + (c - a) * t);
-  return `rgb(${m(r, target[0])}, ${m(g, target[1])}, ${m(b, target[2])})`;
-}
-
 /** Returns black or white — whichever is more readable on the given hex color. */
 function readableText(hex: string): string {
   const [r, g, b] = hexToRgb(hex);
@@ -154,7 +147,6 @@ async function buildLogoQr(
 
 const SANS = "system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
 const INK = "#2b2b2b";
-const MUTED = "#8a8a8a";
 
 /** Draws an L-shaped corner bracket with rounded caps. */
 function cornerBracket(
@@ -175,17 +167,12 @@ function cornerBracket(
 /** Composites a printable "scan me" poster: framed, headline, accent QR panel. */
 async function buildCard(opts: {
   qrDataUrl: string;
-  value: string;
   businessName: string;
   accent: string;
-  logoUrl?: string | null;
-  logoOk: boolean;
-  phone?: string | null;
 }): Promise<string> {
-  const { qrDataUrl, value, businessName, accent, logoUrl, logoOk } = opts;
-  const phone = opts.phone?.trim();
+  const { qrDataUrl, businessName, accent } = opts;
   const W = 840;
-  const H = 1160;
+  const H = 1056;
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
@@ -269,29 +256,6 @@ async function buildCard(opts: {
     ly += lineH;
   }
 
-  // Footer: address (left) · logo (center) · phone (right)
-  const footY = (panelY + panelH + (H - fm)) / 2;
-  if (logoUrl && logoOk) {
-    try {
-      const logo = await loadImage(logoUrl);
-      const boxH = 72;
-      const boxW = 200;
-      const scale = Math.min(boxW / logo.width, boxH / logo.height);
-      const lw = logo.width * scale;
-      const lh = logo.height * scale;
-      ctx.drawImage(logo, cx - lw / 2, footY - lh / 2, lw, lh);
-    } catch {
-      // ignore
-    }
-  }
-
-  ctx.font = `600 18px ${SANS}`;
-  ctx.fillStyle = MUTED;
-  ctx.textBaseline = "middle";
-  const contact = phone || value.replace(/^https?:\/\//, "");
-  ctx.textAlign = "right";
-  ctx.fillText(contact, W - panelX, footY, 210);
-
   return canvas.toDataURL("image/png");
 }
 
@@ -302,7 +266,6 @@ export function QrCode({
   logoUrl,
   businessName,
   themeColor,
-  phone,
 }: {
   value: string;
   fileName?: string;
@@ -310,7 +273,6 @@ export function QrCode({
   logoUrl?: string | null;
   businessName?: string;
   themeColor?: string | null;
-  phone?: string | null;
 }) {
   const [qrUrl, setQrUrl] = useState<string | null>(null);
   const [cardUrl, setCardUrl] = useState<string | null>(null);
@@ -322,7 +284,7 @@ export function QrCode({
 
     (async () => {
       try {
-        const { url, logoOk } = await buildLogoQr(value, 640, logoUrl);
+        const { url } = await buildLogoQr(value, 640, logoUrl);
         if (cancelled) return;
         setQrUrl(url);
 
@@ -330,12 +292,8 @@ export function QrCode({
           themeColor && HEX_RE.test(themeColor) ? themeColor : DEFAULT_ACCENT;
         const card = await buildCard({
           qrDataUrl: url,
-          value,
           businessName: businessName ?? value,
           accent,
-          logoUrl,
-          logoOk,
-          phone,
         });
         if (!cancelled) setCardUrl(card);
       } catch {
@@ -349,7 +307,7 @@ export function QrCode({
     return () => {
       cancelled = true;
     };
-  }, [value, size, logoUrl, businessName, themeColor, phone]);
+  }, [value, size, logoUrl, businessName, themeColor]);
 
   if (!qrUrl) {
     return (

@@ -16,6 +16,7 @@ export function serializeBusiness(
     category: business.category,
     logoUrl: business.logoUrl,
     coverUrl: business.coverUrl,
+    themeColor: business.themeColor,
     phone: business.phone,
     whatsapp: business.whatsapp,
     email: business.email,

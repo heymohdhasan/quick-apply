@@ -108,7 +108,7 @@ export default async function PublicProfilePage(props: {
     <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-2xl pb-16">
         {/* Cover */}
-        <div className="relative h-40 w-full bg-muted sm:h-56">
+        <div className="relative aspect-[3/1] w-full bg-muted">
           {business.coverUrl && (
             <Image
               src={business.coverUrl}

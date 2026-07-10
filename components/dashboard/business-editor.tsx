@@ -21,6 +21,7 @@ export type EditableBusiness = {
   category: string | null;
   logoUrl: string | null;
   coverUrl: string | null;
+  themeColor: string | null;
   phone: string | null;
   whatsapp: string | null;
   email: string | null;
@@ -57,6 +58,7 @@ export function BusinessEditor({
     address: business.address ?? "",
     mapsUrl: business.mapsUrl ?? "",
     hours: business.hours?.text ?? "",
+    themeColor: business.themeColor ?? "#4f46e5",
     published: business.published,
   });
   const [socials, setSocials] = useState<Record<string, string>>({
@@ -104,6 +106,7 @@ export function BusinessEditor({
         mapsUrl: form.mapsUrl,
         logoUrl,
         coverUrl,
+        themeColor: form.themeColor,
         socials: Object.keys(cleanedSocials).length ? cleanedSocials : null,
         hours: form.hours.trim() ? { text: form.hours.trim() } : null,
         published: form.published,
@@ -198,6 +201,28 @@ export function BusinessEditor({
                 onChange={setCoverUrl}
                 aspect="wide"
               />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="themeColor">Brand color</Label>
+              <div className="flex items-center gap-2">
+                <input
+                  id="themeColor"
+                  type="color"
+                  value={form.themeColor}
+                  onChange={(e) => set("themeColor", e.target.value)}
+                  className="h-8 w-10 shrink-0 cursor-pointer rounded-lg border border-input bg-transparent p-0.5"
+                  aria-label="Pick brand color"
+                />
+                <Input
+                  value={form.themeColor}
+                  onChange={(e) => set("themeColor", e.target.value)}
+                  placeholder="#4f46e5"
+                  className="max-w-[8rem] font-mono"
+                />
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Used as the accent on your QR share card.
+              </p>
             </div>
           </CardContent>
         </Card>
@@ -324,7 +349,14 @@ export function BusinessEditor({
             >
               {publicUrl} <ExternalLink className="size-3 shrink-0" />
             </Link>
-            <QrCode value={publicUrl} fileName={`${business.slug}-qr`} />
+            <QrCode
+              value={publicUrl}
+              fileName={`${business.slug}-qr`}
+              logoUrl={logoUrl}
+              businessName={form.name}
+              themeColor={form.themeColor}
+              phone={form.phone}
+            />
             {!form.published && (
               <p className="text-xs text-muted-foreground">
                 This profile is a draft — publish it (above) so the link works

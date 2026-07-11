@@ -92,7 +92,7 @@ export function SuperAdminPanel({
                       setSlugEdited(true);
                       setSlug(normalizeSlug(e.target.value));
                     }}
-                    placeholder="joes-cafe"
+                    placeholder="acme-studio"
                     required
                   />
                   <p className="text-xs text-muted-foreground">
@@ -192,7 +192,7 @@ function BusinessCard({ business }: { business: Business }) {
             /{business.slug} <ExternalLink className="size-3" />
           </Link>
           <span className="text-muted-foreground">
-            {business.menuImageCount} menu image
+            {business.menuImageCount} image
             {business.menuImageCount === 1 ? "" : "s"}
           </span>
           <span className="text-muted-foreground">
@@ -227,7 +227,7 @@ function BusinessCard({ business }: { business: Business }) {
               This permanently deletes <strong>{business.name}</strong>, its{" "}
               {business.adminCount} admin
               {business.adminCount === 1 ? "" : "s"}, and its{" "}
-              {business.menuImageCount} menu image
+              {business.menuImageCount} image
               {business.menuImageCount === 1 ? "" : "s"}. This cannot be undone.
             </p>
             <div className="space-y-1.5">

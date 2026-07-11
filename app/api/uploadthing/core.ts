@@ -53,7 +53,7 @@ export const ourFileRouter = {
       const count = await prisma.menuImage.count({ where: { businessId } });
       if (count >= MAX_MENU_IMAGES) {
         throw new UploadThingError(
-          `Free plan allows up to ${MAX_MENU_IMAGES} menu images`
+          `Free plan allows up to ${MAX_MENU_IMAGES} images`
         );
       }
 

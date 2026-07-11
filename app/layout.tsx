@@ -16,7 +16,7 @@ const fontMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Quickfolio — your business, one shareable link",
   description:
-    "A beautiful public profile for your business — menu, contact, directions and socials — plus a QR code, all from a single link.",
+    "A beautiful public profile for your business — photos, contact, directions and socials — plus a QR code, all from a single link.",
 };
 
 export default function RootLayout({

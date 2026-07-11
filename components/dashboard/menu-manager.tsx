@@ -63,7 +63,7 @@ function SortableImage({
     >
       <Image
         src={img.url}
-        alt={img.caption || "Menu image"}
+        alt={img.caption || "Gallery image"}
         width={300}
         height={300}
         className="h-32 w-full object-cover"
@@ -186,7 +186,7 @@ export function MenuManager({
   return (
     <div className="space-y-4">
       <p className="text-sm font-medium">
-        Menu images{" "}
+        Images{" "}
         <span className="text-muted-foreground">
           ({images.length}/{MAX_IMAGES})
         </span>
@@ -236,7 +236,7 @@ export function MenuManager({
           <p className="text-muted-foreground">
             {isUploading
               ? "Uploading..."
-              : "Drag & drop or click to add menu images"}
+              : "Drag & drop or click to add images"}
           </p>
         </div>
       ) : (

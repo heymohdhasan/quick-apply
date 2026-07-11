@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import prisma from "@/lib/prisma";
 import { MenuGallery } from "@/components/menu-gallery";
+import { getCategoryLabel, getShowcaseLabel } from "@/lib/categories";
 import {
   Phone,
   MessageCircle,
@@ -31,7 +32,7 @@ export async function generateMetadata(props: {
     ? `${business.name} — ${business.tagline}`
     : business.name;
   const description =
-    business.description || `View ${business.name}'s profile and menu.`;
+    business.description || `View ${business.name}'s profile.`;
   const image = business.coverUrl || business.logoUrl || undefined;
 
   return {
@@ -139,9 +140,9 @@ export default async function PublicProfilePage(props: {
             <h1 className="font-heading text-2xl font-semibold">
               {business.name}
             </h1>
-            {business.category && (
+            {getCategoryLabel(business.category) && (
               <p className="text-sm text-muted-foreground">
-                {business.category}
+                {getCategoryLabel(business.category)}
               </p>
             )}
             {business.tagline && (
@@ -216,6 +217,7 @@ export default async function PublicProfilePage(props: {
               caption: img.caption,
             }))}
             businessName={business.name}
+            label={getShowcaseLabel(business.category)}
           />
         </div>
       </div>

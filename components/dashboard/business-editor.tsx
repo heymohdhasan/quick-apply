@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { MenuManager, type MenuImageItem } from "./menu-manager";
 import { ImageUploadField } from "./image-upload-field";
 import { QrCode } from "@/components/qr-code";
+import { BUSINESS_CATEGORIES, getShowcaseLabel } from "@/lib/categories";
 import { ExternalLink } from "lucide-react";
 
 export type EditableBusiness = {
@@ -163,17 +164,26 @@ export function BusinessEditor({
                   id="tagline"
                   value={form.tagline}
                   onChange={(e) => set("tagline", e.target.value)}
-                  placeholder="Freshly brewed, every morning"
+                  placeholder="A short line about your business"
                 />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="category">Category</Label>
-                <Input
+                <select
                   id="category"
                   value={form.category}
                   onChange={(e) => set("category", e.target.value)}
-                  placeholder="Cafe, Restaurant, Salon…"
-                />
+                  className={inputCls}
+                >
+                  <option value="" disabled>
+                    Select a category…
+                  </option>
+                  {BUSINESS_CATEGORIES.map((c) => (
+                    <option key={c.value} value={c.value}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
             <div className="space-y-1.5">
@@ -325,7 +335,7 @@ export function BusinessEditor({
 
         <Card>
           <CardHeader>
-            <CardTitle>Menu</CardTitle>
+            <CardTitle>{getShowcaseLabel(form.category)}</CardTitle>
           </CardHeader>
           <CardContent>
             <MenuManager

@@ -13,7 +13,7 @@ export default async function Home() {
     {
       Icon: Store,
       title: "One digital profile",
-      body: "Info, contact, WhatsApp, directions, socials and menu — all on a single page.",
+      body: "Info, contact, WhatsApp, directions, socials and photos — all on a single page.",
     },
     {
       Icon: QrCode,
@@ -51,7 +51,7 @@ export default async function Home() {
             Your business, one shareable link
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            A beautiful public profile for your business — menu, contact,
+            A beautiful public profile for your business — photos, contact,
             directions and socials — plus a QR code, all from a single link.
           </p>
           <div className="mt-8 flex justify-center gap-3">

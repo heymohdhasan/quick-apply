@@ -67,9 +67,10 @@ A Manifest V3 extension with no build step — load it directly as an unpacked e
 
 ### Load it locally
 
-1. Go to `chrome://extensions`, enable **Developer mode**.
-2. Click **Load unpacked** and select the `extension/` folder.
-3. The Options page opens automatically — upload your resume there.
+1. Download just the `extension/` folder — either clone this repo, or grab it directly as a zip via [this link](https://download-directory.github.io/?url=https%3A%2F%2Fgithub.com%2Fheymohdhasan%2Fquick-apply%2Ftree%2Fmain%2Fextension). Unzip it.
+2. Go to `chrome://extensions`, enable **Developer mode**.
+3. Click **Load unpacked** and select the `extension/` folder.
+4. The Options page opens automatically — upload your resume there.
 
 ### Backend URL
 

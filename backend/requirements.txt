@@ -6,3 +6,4 @@ pdfplumber
 python-docx
 langchain
 langchain-openai
+langchain-groq

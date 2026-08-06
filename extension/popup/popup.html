@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Job Auto-Fill</title>
+    <link rel="stylesheet" href="../lib/theme.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="header">
+      <span class="header-title">Job Auto-Fill</span>
+      <button class="icon-link open-settings-link" title="Settings">⚙</button>
+    </div>
+
+    <div id="no-profile" class="hidden panel">
+      <p class="hint">No resume uploaded yet.</p>
+      <button class="primary open-settings-link">Open Settings</button>
+    </div>
+
+    <div id="ready">
+      <button id="fill-btn" class="primary full-width">Fill this form</button>
+
+      <div id="status" class="status-line">
+        <span class="status-icon idle" id="status-icon"></span>
+        <span id="status-text"></span>
+      </div>
+
+      <ul id="skipped-list" class="hidden"></ul>
+      <button id="review-suggestions-btn" class="hidden ghost full-width"></button>
+    </div>
+
+    <div id="review-panel" class="hidden">
+      <div class="section-label">Review suggestions</div>
+      <p class="hint">
+        Low-confidence guesses — edit as needed, then save the ones you want to Additional Info
+        for future fills.
+      </p>
+      <div id="review-list"></div>
+      <div class="review-actions">
+        <button id="save-suggestions-btn" class="primary">Save to Additional Info</button>
+        <button id="close-review-btn">Close</button>
+      </div>
+    </div>
+
+    <script src="../lib/storage.js"></script>
+    <script src="../lib/api.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

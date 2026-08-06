@@ -1,0 +1,92 @@
+body {
+  width: 320px;
+  padding: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.header-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.icon-link {
+  border: none;
+  background: transparent;
+  padding: 0.2rem;
+  font-size: 0.9rem;
+}
+
+#no-profile,
+#ready,
+#review-panel {
+  padding: 0.8rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+#status {
+  margin-top: 0.6rem;
+  min-height: 1rem;
+}
+
+#skipped-list {
+  margin-top: 0.5rem;
+  padding-left: 1.1rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+#review-suggestions-btn {
+  margin-top: 0.6rem;
+}
+
+#review-panel {
+  border-top: 1px solid var(--border);
+}
+
+.review-row {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  background: var(--surface);
+}
+
+.review-row label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.review-row .review-checkbox {
+  margin: 0;
+}
+
+.review-row input[type="text"] {
+  width: 100%;
+}
+
+.review-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.review-actions button {
+  flex: 1;
+}

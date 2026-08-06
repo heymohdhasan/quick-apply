@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic-settings
+pdfplumber
+python-docx
+langchain
+langchain-openai

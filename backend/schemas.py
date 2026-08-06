@@ -94,3 +94,4 @@ class SuggestedAnswer(BaseModel):
 class GenerateAnswersResponse(BaseModel):
     answers: dict[str, str]
     suggestions: dict[str, SuggestedAnswer]
+    unanswered: dict[str, str] = {}

@@ -1,6 +1,13 @@
+html {
+  width: 320px;
+}
+
 body {
   width: 320px;
+  max-width: 320px;
+  overflow-x: hidden;
   padding: 0;
+  overflow-wrap: anywhere;
 }
 
 .header {
@@ -28,7 +35,8 @@ body {
 
 #no-profile,
 #ready,
-#review-panel {
+#review-panel,
+#missing-info-panel {
   padding: 0.8rem;
 }
 
@@ -52,7 +60,8 @@ body {
   margin-top: 0.6rem;
 }
 
-#review-panel {
+#review-panel,
+#missing-info-panel {
   border-top: 1px solid var(--border);
 }
 
@@ -62,6 +71,7 @@ body {
   padding: 0.5rem;
   margin-bottom: 0.5rem;
   background: var(--surface);
+  max-width: 100%;
 }
 
 .review-row label {
@@ -71,6 +81,7 @@ body {
   font-size: 0.75rem;
   font-weight: 600;
   margin-bottom: 0.35rem;
+  min-width: 0;
 }
 
 .review-row .review-checkbox {

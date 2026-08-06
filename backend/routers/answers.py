@@ -12,8 +12,10 @@ async def generate_answers_endpoint(req: GenerateAnswersRequest):
         raise HTTPException(400, "No fields provided")
 
     try:
-        answers, suggestions = generate_answers(req.fields, req.profile)
+        answers, suggestions, unanswered = generate_answers(req.fields, req.profile)
     except Exception as e:
         raise HTTPException(502, f"Answer generation failed: {e}")
 
-    return GenerateAnswersResponse(answers=answers, suggestions=suggestions)
+    return GenerateAnswersResponse(
+        answers=answers, suggestions=suggestions, unanswered=unanswered
+    )

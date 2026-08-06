@@ -15,7 +15,15 @@ _PROMPT = ChatPromptTemplate.from_messages(
             "the candidate's own question/answer pairs for common recurring application "
             "questions (e.g. notice period, salary expectations, visa/work authorization, "
             "willingness to relocate) — treat matching entries there as authoritative and "
-            "confident, in addition to the resume-derived fields. If you cannot confidently "
+            "confident, in addition to the resume-derived fields. When an additional_info "
+            "entry matches a field, treat its answer as authoritative information, not as "
+            "pre-written output: for short, factual fields (numbers, dates, URLs, single "
+            "words/phrases, select/radio options) reuse the value directly; for open-ended "
+            "fields (textarea, or any field asking a descriptive/explanatory question) "
+            "compose a proper answer using that information as source material, following "
+            "the same concise, professional 2-4 sentence rule as resume-derived open-ended "
+            "answers — do not simply paste the raw notes verbatim unless they already read "
+            "as a complete, well-formed answer. If you cannot confidently "
             "answer a field from the profile but can make a plausible guess based on related "
             "information in the profile, provide that guess with `confident` set to false — "
             "never set confident to true on a guess. Be generous about what counts as 'related "
@@ -48,7 +56,7 @@ class _FieldAnswer(BaseModel):
 
 def generate_answers(
     fields: list[FieldDescriptor], profile: Profile
-) -> tuple[dict[str, str], dict[str, SuggestedAnswer]]:
+) -> tuple[dict[str, str], dict[str, SuggestedAnswer], dict[str, str]]:
     labels_by_id = {f.id: f.label for f in fields}
 
     answers_model = create_model(
@@ -72,16 +80,17 @@ def generate_answers(
 
     answers: dict[str, str] = {}
     suggestions: dict[str, SuggestedAnswer] = {}
+    unanswered: dict[str, str] = {}
 
     for field_id, field_answer in result.model_dump().items():
         value = (field_answer.get("value") or "").strip()
         if not value:
-            continue
-        if field_answer.get("confident"):
+            unanswered[field_id] = labels_by_id.get(field_id, field_id)
+        elif field_answer.get("confident"):
             answers[field_id] = value
         else:
             suggestions[field_id] = SuggestedAnswer(
                 label=labels_by_id.get(field_id, field_id), value=value
             )
 
-    return answers, suggestions
+    return answers, suggestions, unanswered

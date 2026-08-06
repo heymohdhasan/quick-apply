@@ -9,6 +9,10 @@ const reviewPanelEl = document.getElementById("review-panel");
 const reviewListEl = document.getElementById("review-list");
 const saveSuggestionsBtn = document.getElementById("save-suggestions-btn");
 const closeReviewBtn = document.getElementById("close-review-btn");
+const missingInfoPanelEl = document.getElementById("missing-info-panel");
+const missingInfoListEl = document.getElementById("missing-info-list");
+const submitMissingInfoBtn = document.getElementById("submit-missing-info-btn");
+const skipMissingInfoBtn = document.getElementById("skip-missing-info-btn");
 
 let lastSuggestions = {};
 
@@ -60,6 +64,45 @@ function escapeHtml(str) {
   const div = document.createElement("div");
   div.textContent = str;
   return div.innerHTML;
+}
+
+function promptForMissingInfo(unanswered) {
+  missingInfoListEl.innerHTML = Object.entries(unanswered)
+    .map(
+      ([id, label]) => `
+      <div class="review-row" data-id="${id}">
+        <label>${escapeHtml(label)}</label>
+        <input type="text" class="missing-value" placeholder="Key details (optional)" />
+      </div>`
+    )
+    .join("");
+  missingInfoPanelEl.classList.remove("hidden");
+
+  return new Promise((resolve) => {
+    function onSubmit() {
+      const entries = {};
+      missingInfoListEl.querySelectorAll(".review-row").forEach((row) => {
+        const value = row.querySelector(".missing-value").value.trim();
+        if (value) entries[row.dataset.id] = value;
+      });
+      cleanup();
+      resolve(entries);
+    }
+
+    function onSkip() {
+      cleanup();
+      resolve({});
+    }
+
+    function cleanup() {
+      submitMissingInfoBtn.removeEventListener("click", onSubmit);
+      skipMissingInfoBtn.removeEventListener("click", onSkip);
+      missingInfoPanelEl.classList.add("hidden");
+    }
+
+    submitMissingInfoBtn.addEventListener("click", onSubmit);
+    skipMissingInfoBtn.addEventListener("click", onSkip);
+  });
 }
 
 document.querySelectorAll(".open-settings-link").forEach((btn) => {
@@ -138,14 +181,38 @@ fillBtn.addEventListener("click", async () => {
       showStatus("No form fields detected on this page.", "error");
       return;
     }
+    const answerableFields = fields.filter((f) => f.type !== "file");
 
-    showStatus(`Generating answers for ${fields.length} field(s)…`, "running");
+    let answers = {};
+    let suggestions = {};
+    let unanswered = {};
     const settings = await getSettings();
-    const additionalInfo = await getAdditionalInfo();
-    const { answers, suggestions } = await postJSON(`${settings.backendUrl}/api/generate-answers`, {
-      fields,
-      profile: { ...profile, additional_info: additionalInfo },
-    });
+    let additionalInfo = await getAdditionalInfo();
+
+    if (answerableFields.length) {
+      showStatus(`Generating answers for ${answerableFields.length} field(s)…`, "running");
+      ({ answers, suggestions, unanswered } = await postJSON(
+        `${settings.backendUrl}/api/generate-answers`,
+        { fields: answerableFields, profile: { ...profile, additional_info: additionalInfo } }
+      ));
+    }
+
+    if (unanswered && Object.keys(unanswered).length) {
+      showStatus("Waiting for your input…", "running");
+      const provided = await promptForMissingInfo(unanswered);
+
+      for (const [id, value] of Object.entries(provided)) {
+        additionalInfo = await upsertAdditionalInfo(unanswered[id], value);
+      }
+
+      if (Object.keys(provided).length) {
+        showStatus("Regenerating answers…", "running");
+        ({ answers, suggestions, unanswered } = await postJSON(
+          `${settings.backendUrl}/api/generate-answers`,
+          { fields: answerableFields, profile: { ...profile, additional_info: additionalInfo } }
+        ));
+      }
+    }
 
     showStatus("Filling form…", "running");
     const fillResponse = await chrome.tabs.sendMessage(tab.id, { type: "FILL_FIELDS", answers });

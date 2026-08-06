@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Fills job application forms using your resume profile.",
   "permissions": ["storage", "activeTab", "scripting"],
-  "host_permissions": ["http://localhost:8000/*"],
+  "host_permissions": ["https://quick-apply-wask.onrender.com/*", "http://localhost:8000/*"],
   "background": {
     "service_worker": "background.js"
   },

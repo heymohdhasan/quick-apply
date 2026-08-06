@@ -1,4 +1,4 @@
-const DEFAULT_SETTINGS = { backendUrl: "http://localhost:8000" };
+const DEFAULT_SETTINGS = { backendUrl: "https://quick-apply-wask.onrender.com" };
 
 function getProfile() {
   return chrome.storage.local.get("profile").then((r) => r.profile || null);

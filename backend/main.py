@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from routers import answers, resume
 
-app = FastAPI(title="Job Agent Backend")
+app = FastAPI(title="Quick Apply Backend")
 
 app.add_middleware(
     CORSMiddleware,

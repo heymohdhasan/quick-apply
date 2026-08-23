@@ -74,7 +74,7 @@ function SortableImage({
         {...attributes}
         {...listeners}
         className="absolute left-1.5 top-1.5 cursor-grab touch-none rounded-md bg-background/90 p-1.5 text-foreground opacity-0 shadow-sm transition-opacity group-hover:opacity-100 active:cursor-grabbing"
-        aria-label="Drag to reorder"
+        aria-label="Drag to reorder "
       >
         <GripVertical className="size-4" />
       </button>

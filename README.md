@@ -2,7 +2,7 @@
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app). It uses [Prisma](https://www.prisma.io) + PostgreSQL for the database, [better-auth](https://www.better-auth.com) (with GitHub OAuth) for authentication, and [UploadThing](https://uploadthing.com) for file uploads.
 
-## Getting Started
+## Getting Started 
 
 ### Prerequisites
 
